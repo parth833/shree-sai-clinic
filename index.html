@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shree Sai Clinic | Doctor Appointment</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+}
+
+/* NAV */
+nav {
+    background: #0d47a1;
+    padding: 12px;
+    text-align: center;
+}
+nav a {
+    color: white;
+    margin: 0 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    height: 90vh;
+    background: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: zoomBg 10s ease infinite alternate;
+}
+
+/* OVERLAY */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(6px);
+    background: rgba(0,0,0,0.5);
+}
+
+/* HERO TEXT */
+.hero-content {
+    position: relative;
+    color: white;
+    text-align: center;
+    max-width: 700px;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+}
+
+.hero-content p {
+    font-size: 18px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.3s;
+}
+
+.hero-content button {
+    padding: 12px 25px;
+    background: #1976d2;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.6s;
+}
+
+.hero-content button:hover {
+    transform: scale(1.05);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomBg {
+    from {background-size: 100%;}
+    to {background-size: 110%;}
+}
+
+/* CONTAINER */
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1, h2 {
+    text-align: center;
+    color: #0d47a1;
+}
+
+.clinic {
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* FORM */
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+input, select, textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+textarea {
+    grid-column: span 2;
+}
+
+button {
+    grid-column: span 2;
+    padding: 12px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.error {
+    color: red;
+    grid-column: span 2;
+}
+
+/* CONFIRM */
+.tick {
+    font-size: 90px;
+    color: green;
+    text-align: center;
+}
+
+#slipData {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+/* PRINT */
+@media print {
+    body * { visibility: hidden; }
+    #confirmation, #confirmation * { visibility: visible; }
+    #confirmation {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a onclick="showSection('formSection')">Home</a>
+<a onclick="showSection('tableSection')">Appointments</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>Skip the Queue. Book Your Doctor Online.</h1>
+        <p>Your health matters. Book your appointment easily at Shree Sai Clinic.</p>
+        <button onclick="document.getElementById('formSection').scrollIntoView({behavior:'smooth'})">
+            Make Appointment
+        </button>
+    </div>
+</div>
+
+<div class="container" id="formSection">
+<h1>Doctor Appointment System</h1>
+
+<div class="clinic">
+<strong>Shree Sai Clinic</strong><br>
+Dr. Sandesh Manwadkar (B.H.M.S)<br><br>
+📍 Vitawa, Suryan Nagar, Thane<br>
+📞 +91 8097060012
+</div>
+
+<h2>Patient Registration</h2>
+
+<form id="appointmentForm">
+<input type="text" id="name" placeholder="Patient Name">
+<input type="number" id="age" placeholder="Age">
+
+<select id="gender">
+<option value="">Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<input type="text" id="phone" placeholder="Phone Number">
+<input type="date" id="date">
+
+<select id="slot">
+<option value="">Time Slot</option>
+<option>10:00 AM - 10:30 AM</option>
+<option>10:30 AM - 11:00 AM</option>
+<option>11:00 AM - 11:30 AM</option>
+<option>11:30 AM - 12:00 PM</option>
+</select>
+
+<textarea id="symptoms" placeholder="Enter Symptoms"></textarea>
+
+<div class="error" id="errorMsg"></div>
+
+<button type="submit">Confirm Appointment</button>
+</form>
+</div>
+
+<div class="container" id="confirmation" style="display:none;">
+<div class="tick">✅</div>
+<div id="slipData"></div>
+<button onclick="window.print()">Print Appointment Slip</button>
+<button onclick="showSection('formSection')">Book Another</button>
+</div>
+
+<div class="container" id="tableSection" style="display:none;">
+<h2>Appointments List</h2>
+<table id="appointmentTable"></table>
+</div>
+
+<script>
+let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+
+window.onload = updateTable;
+
+function showSection(id){
+["formSection","confirmation","tableSection"].forEach(s=>{
+document.getElementById(s).style.display="none";
+});
+document.getElementById(id).style.display="block";
+}
+
+document.getElementById("appointmentForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+const name = document.getElementById("name").value.trim();
+const age = document.getElementById("age").value;
+const gender = document.getElementById("gender").value;
+const phone = document.getElementById("phone").value.trim();
+const date = document.getElementById("date").value;
+const slot = document.getElementById("slot").value;
+const symptoms = document.getElementById("symptoms").value.trim();
+
+const errorMsg = document.getElementById("errorMsg");
+errorMsg.textContent="";
+
+if(!name || !age || !gender || !phone || !date || !slot || !symptoms){
+errorMsg.textContent="All fields required";
+return;
+}
+
+if(!/^[0-9]{10}$/.test(phone)){
+errorMsg.textContent="Invalid phone";
+return;
+}
+
+let exists = appointments.some(a => a.date === date && a.slot === slot);
+
+if (exists) {
+    errorMsg.textContent = "This time slot is already booked!";
+    return;
+}
+
+appointments.push({name,date,slot});
+localStorage.setItem("appointments", JSON.stringify(appointments));
+
+updateTable();
+
+document.getElementById("slipData").innerHTML =
+`<h3 style="text-align:center;">Appointment Slip</h3>
+<hr>
+Name: ${name}<br>
+Age: ${age}<br>
+Gender: ${gender}<br>
+Phone: ${phone}<br>
+Date: ${date}<br>
+Time: ${slot}<br>
+Symptoms: ${symptoms}`;
+
+showSection("confirmation");
+document.getElementById("appointmentForm").reset();
+});
+
+function updateTable(){
+let table = document.getElementById("appointmentTable");
+
+table.innerHTML =
+`<tr>
+<th>Name</th>
+<th>Date</th>
+<th>Slot</th>
+<th>Action</th>
+</tr>`;
+
+appointments.forEach((a,i)=>{
+table.innerHTML +=
+`<tr>
+<td>${a.name}</td>
+<td>${a.date}</td>
+<td>${a.slot}</td>
+<td><button onclick="deleteAppt(${i})">Delete</button></td>
+</tr>`;
+});
+}
+
+function deleteAppt(i){
+appointments.splice(i,1);
+localStorage.setItem("appointments", JSON.stringify(appointments));
+updateTable();
+}
+</script>
+
+</body>
+</html>
